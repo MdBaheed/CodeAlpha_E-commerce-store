@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart • Gadget Grove{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <h1>Your Shopping Cart</h1>
+    <a href="{% url 'store:home' %}" class="btn btn-secondary btn-sm">Continue Shopping</a>
+  </div>
+
+  {% if cart.items %}
+    {% if cart.has_stock_issues %}
+      <div class="alert alert-warning" role="alert">
+        <span>Some items in your cart exceed current stock. Please adjust quantities before checkout.</span>
+      </div>
+    {% endif %}
+
+    <div class="two-col-layout">
+      <div class="card cart-list">
+        {% for item in cart.items %}
+          <div class="cart-item">
+            <a href="{% url 'store:product_detail' slug=item.product.slug %}" class="cart-thumb">
+              <img src="{{ item.product.display_image_url }}" alt="{{ item.product.name }}">
+            </a>
+
+            <div>
+              <strong>
+                <a href="{% url 'store:product_detail' slug=item.product.slug %}">
+                  {{ item.product.name }}
+                </a>
+              </strong>
+              <div class="muted" style="font-size: 0.88rem;">
+                Unit price: &#8377;{{ item.unit_price|floatformat:2 }} • {{ item.product.stock }} in stock
+              </div>
+
+              {% if item.stock_issue %}
+                <div class="field-error">
+                  Requested {{ item.quantity }}, but only {{ item.product.stock }} available.
+                </div>
+              {% endif %}
+
+              <div class="cart-actions">
+                <form method="post" action="{% url 'store:update_cart_item' item.product.id %}" class="inline-form">
+                  {% csrf_token %}
+                  <div class="qty-control" data-qty-control>
+                    <button type="button" class="qty-btn" data-qty-dec aria-label="Decrease quantity">-</button>
+                    <input
+                      type="number"
+                      name="quantity"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      max="{{ item.product.stock }}"
+                      class="form-input qty-input"
+                      aria-label="Quantity for {{ item.product.name }}"
+                    >
+                    <button type="button" class="qty-btn" data-qty-inc aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+                </form>
+
+                <form method="post" action="{% url 'store:remove_from_cart' item.product.id %}" class="inline-form">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger-outline btn-sm">Remove</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="cart-item-price">
+              <span class="muted" style="font-size: 0.85rem; display: block;">Subtotal</span>
+              <strong>&#8377;{{ item.subtotal|floatformat:2 }}</strong>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <aside class="card">
+        <h2 style="margin-top: 0;">Order Summary</h2>
+        <div class="summary-row">
+          <span>Items ({{ cart.total_quantity }})</span>
+          <span>&#8377;{{ cart.total_amount|floatformat:2 }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>Free</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span>&#8377;{{ cart.total_amount|floatformat:2 }}</span>
+        </div>
+
+        <div style="margin-top: 1.25rem;">
+          {% if cart.has_stock_issues %}
+            <button type="button" class="btn btn-primary btn-block" disabled>
+              Fix Stock Issues to Checkout
+            </button>
+          {% elif user.is_authenticated %}
+            <a href="{% url 'store:checkout' %}" class="btn btn-primary btn-block">
+              Proceed to Checkout
+            </a>
+          {% else %}
+            <a href="{% url 'store:login' %}?next={% url 'store:checkout' %}" class="btn btn-primary btn-block">
+              Login to Checkout
+            </a>
+            <p class="form-help" style="text-align: center;">
+              Sign in or <a href="{% url 'store:register' %}?next={% url 'store:checkout' %}">create an account</a> to complete your order.
+            </p>
+          {% endif %}
+        </div>
+      </aside>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Your shopping cart is empty</h2>
+      <p>Looks like you haven't added any products yet. Explore our catalog to get started.</p>
+      <a href="{% url 'store:home' %}" class="btn btn-primary">Browse Products</a>
+    </div>
+  {% endif %}
+{% endblock %}

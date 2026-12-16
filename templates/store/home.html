@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Shop • Gadget Grove{% endblock %}
+
+{% block content %}
+  <div class="catalog-topbar">
+    <div>
+      <h1 class="catalog-heading">Explore Gadgets</h1>
+      <p class="catalog-subheading">Smartphones, gaming consoles, creator laptops &amp; mechanical keyboards</p>
+    </div>
+    <span class="count-pill">{{ products|length }} product{{ products|length|pluralize }}</span>
+  </div>
+
+  {% if categories %}
+    <div class="category-chips" aria-label="Quick category filter">
+      <a
+        href="{% url 'store:home' %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}{% if sort_by and sort_by != 'featured' %}{% if search_query %}&{% else %}?{% endif %}sort={{ sort_by|urlencode }}{% endif %}"
+        class="chip {% if not selected_category %}chip-active{% endif %}"
+      >
+        All Gadgets
+      </a>
+      {% for cat in categories %}
+        <a
+          href="?category={{ cat|urlencode }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if in_stock_only %}&in_stock=1{% endif %}{% if sort_by and sort_by != 'featured' %}&sort={{ sort_by|urlencode }}{% endif %}"
+          class="chip {% if selected_category == cat %}chip-active{% endif %}"
+        >
+          {{ cat }}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form id="catalog" method="get" action="{% url 'store:home' %}" class="filter-bar">
+    <div class="search-input">
+      <input
+        type="search"
+        name="q"
+        value="{{ search_query }}"
+        class="form-input"
+        placeholder="Search POCO, iPhone, PS5, ASUS Vivobook, keyboards..."
+        aria-label="Search products"
+      >
+    </div>
+
+    <div class="select-input">
+      <select name="category" class="form-input" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>
+            {{ cat }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="select-input">
+      <select name="sort" class="form-input" aria-label="Sort products">
+        <option value="featured" {% if sort_by == 'featured' %}selected{% endif %}>Sort: Featured</option>
+        <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Sort: Newest</option>
+      </select>
+    </div>
+
+    <label class="checkbox-label">
+      <input type="checkbox" name="in_stock" value="1" {% if in_stock_only %}checked{% endif %}>
+      In stock only
+    </label>
+
+    <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+    {% if search_query or selected_category or in_stock_only or sort_by != 'featured' %}
+      <a href="{% url 'store:home' %}" class="btn btn-secondary btn-sm">Reset</a>
+    {% endif %}
+  </form>
+
+  {% if products %}
+    <section class="product-grid" aria-label="Product catalog">
+      {% for product in products %}
+        <article class="product-card">
+          <a href="{% url 'store:product_detail' slug=product.slug %}" class="product-thumb">
+            <img src="{{ product.display_image_url }}" alt="{{ product.name }}">
+          </a>
+
+          <div class="product-body">
+            <div class="product-meta">
+              <span class="category-pill">{{ product.category }}</span>
+              {% if product.stock == 0 %}
+                <span class="stock-badge stock-out">Out of Stock</span>
+              {% elif product.stock <= 5 %}
+                <span class="stock-badge stock-low">Low Stock ({{ product.stock }})</span>
+              {% else %}
+                <span class="stock-badge stock-in">In Stock</span>
+              {% endif %}
+            </div>
+
+            <h2 class="product-title">
+              <a href="{% url 'store:product_detail' slug=product.slug %}">{{ product.name }}</a>
+            </h2>
+
+            <p class="product-excerpt">{{ product.description|truncatewords:15 }}</p>
+
+            <div class="product-footer">
+              <span class="price-tag">&#8377;{{ product.price|floatformat:2 }}</span>
+              {% if product.is_in_stock %}
+                <form method="post" action="{% url 'store:add_to_cart' product.id %}" class="inline-form">
+                  {% csrf_token %}
+                  <input type="hidden" name="quantity" value="1">
+                  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                  <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+                </form>
+              {% else %}
+                <a href="{% url 'store:product_detail' slug=product.slug %}" class="btn btn-secondary btn-sm">
+                  View Details
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <div class="empty-state">
+      <h2>No gadgets match your search</h2>
+      <p>
+        Try clearing your search filters, or sign in to the Gadget Grove Admin Portal to add new
+        products to the catalog.
+      </p>
+      <a href="{% url 'store:home' %}" class="btn btn-primary">Show All Gadgets</a>
+    </div>
+  {% endif %}
+{% endblock %}

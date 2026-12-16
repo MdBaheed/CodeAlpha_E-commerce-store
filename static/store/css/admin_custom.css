@@ -1,0 +1,134 @@
+/* Custom Gadget Grove obsidian dark styling for Django Admin */
+:root {
+  --vm-indigo: #6366f1;
+  --vm-indigo-dark: #4f46e5;
+  --vm-navy: #0a0b10;
+}
+
+body {
+  background: #07080c url("../images/dark-texture.jpg") center / cover fixed no-repeat;
+}
+
+#header {
+  background: linear-gradient(135deg, #090a0f 0%, #171928 55%, #312e81 100%);
+  color: #ffffff;
+  padding: 12px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+
+.vm-admin-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+  color: #ffffff !important;
+}
+
+.vm-admin-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.vm-admin-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.vm-admin-text strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.vm-admin-text small {
+  font-size: 0.75rem;
+  color: #c7d2fe;
+  font-weight: 500;
+}
+
+#user-tools {
+  font-size: 0.85rem;
+}
+
+.module,
+.inline-group {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+  background: linear-gradient(90deg, #171928 0%, #3730a3 100%);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+  border-radius: 7px;
+}
+
+.button.default,
+input[type="submit"].default,
+.submit-row input.default {
+  background: var(--vm-indigo-dark);
+}
+
+.button.default:hover,
+input[type="submit"].default:hover,
+.submit-row input.default:hover {
+  background: var(--vm-indigo);
+}
+
+/* Status & Availability Badges */
+.vm-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vm-badge-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.vm-badge-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.vm-badge-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.vm-badge-info {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.vm-badge-muted {
+  background: #e2e8f0;
+  color: #334155;
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Product placeholder image">
+  <rect width="400" height="300" rx="16" fill="#f1f5f9"/>
+  <rect x="140" y="80" width="120" height="110" rx="16" fill="#cbd5e1"/>
+  <circle cx="176" cy="116" r="14" fill="#94a3b8"/>
+  <path d="M150 176l34-34 24 22 22-28 20 40z" fill="#64748b"/>
+  <text x="200" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#475569">PRODUCT IMAGE</text>
+</svg>

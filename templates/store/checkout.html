@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout • Gadget Grove{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <h1>Checkout</h1>
+    <a href="{% url 'store:cart_detail' %}" class="btn btn-secondary btn-sm">&larr; Back to Cart</a>
+  </div>
+
+  <div class="demo-callout">
+    <strong>Pay on Delivery / Direct Order Confirmation:</strong> Prices and stock are verified
+    on the server when you place your order. No card details required.
+  </div>
+
+  <div class="two-col-layout">
+    <section class="card">
+      <form method="post" action="{% url 'store:checkout' %}" data-checkout-form>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="form-section">
+          <div class="form-section-header">
+            <h2 class="form-section-title">1. Recipient Details</h2>
+          </div>
+          <div class="form-group">
+            <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}
+              <div class="field-error">{{ form.full_name.errors|striptags }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-header">
+            <h2 class="form-section-title">2. Delivery Address</h2>
+            {% if has_saved_session_address %}
+              <span class="session-pill">Loaded from session</span>
+            {% endif %}
+          </div>
+
+          <div class="address-grid">
+            <div class="form-group">
+              <label for="{{ form.door_address.id_for_label }}">{{ form.door_address.label }}</label>
+              {{ form.door_address }}
+              {% if form.door_address.errors %}
+                <div class="field-error">{{ form.door_address.errors|striptags }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.street.id_for_label }}">{{ form.street.label }}</label>
+              {{ form.street }}
+              {% if form.street.errors %}
+                <div class="field-error">{{ form.street.errors|striptags }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.state.id_for_label }}">{{ form.state.label }}</label>
+              {{ form.state }}
+              <span class="form-help">Choose from suggestions or type any state.</span>
+              {% if form.state.errors %}
+                <div class="field-error">{{ form.state.errors|striptags }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.district.id_for_label }}">{{ form.district.label }}</label>
+              {{ form.district }}
+              <span class="form-help">Updates automatically when you pick a state.</span>
+              {% if form.district.errors %}
+                <div class="field-error">{{ form.district.errors|striptags }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.city.id_for_label }}">{{ form.city.label }}</label>
+              {{ form.city }}
+              <span class="form-help">Updates based on selected state or district.</span>
+              {% if form.city.errors %}
+                <div class="field-error">{{ form.city.errors|striptags }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.postal_code.id_for_label }}">{{ form.postal_code.label }}</label>
+              {{ form.postal_code }}
+              {% if form.postal_code.errors %}
+                <div class="field-error">{{ form.postal_code.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <datalist id="state-options"></datalist>
+          <datalist id="district-options"></datalist>
+          <datalist id="city-options"></datalist>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-header">
+            <h2 class="form-section-title">3. Delivery Notes</h2>
+          </div>
+          <div class="form-group">
+            <label for="{{ form.order_note.id_for_label }}">{{ form.order_note.label }}</label>
+            {{ form.order_note }}
+            {% if form.order_note.errors %}
+              <div class="field-error">{{ form.order_note.errors|striptags }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Place Order (&#8377;{{ cart.total_amount|floatformat:2 }})
+        </button>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2 style="margin-top: 0;">Order Summary</h2>
+      {% for item in cart.items %}
+        <div class="summary-row">
+          <span>{{ item.quantity }} &times; {{ item.product.name }}</span>
+          <span>&#8377;{{ item.subtotal|floatformat:2 }}</span>
+        </div>
+      {% endfor %}
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>Free</span>
+      </div>
+      <div class="summary-row summary-total">
+        <span>Total</span>
+        <span>&#8377;{{ cart.total_amount|floatformat:2 }}</span>
+      </div>
+    </aside>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'store/js/locations.js' %}"></script>
+{% endblock %}

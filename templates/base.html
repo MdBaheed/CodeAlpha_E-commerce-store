@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Gadget Grove • Modern Online Store{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'store/css/styles.css' %}">
+</head>
+<body>
+  <div class="demo-strip">
+    Free Express Shipping • Secure Server-Verified Inventory &amp; Pricing
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="{% url 'store:home' %}">
+        <span class="brand-mark">GG</span>
+        <span class="brand-text">
+          <span>Gadget Grove</span>
+          <small class="brand-sub">Curated Tech &amp; Gear</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-navigation" class="nav-links" data-nav-links>
+        <a class="nav-link" href="{% url 'store:home' %}">Shop</a>
+        <a class="nav-link" href="{% url 'store:cart_detail' %}">
+          Cart <span class="cart-badge">{{ cart_item_count }}</span>
+        </a>
+        {% if user.is_authenticated %}
+          <a class="nav-link" href="{% url 'store:order_history' %}">My Orders</a>
+          {% if user.is_staff %}
+            <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+          {% endif %}
+          <span class="nav-user">Hi, <strong>{{ user.username }}</strong></span>
+          <form method="post" action="{% url 'store:logout' %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+          </form>
+        {% else %}
+          <a class="nav-link" href="{% url 'store:login' %}">Login</a>
+          <a class="btn btn-primary btn-sm" href="{% url 'store:register' %}">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      {% if messages %}
+        <div class="messages-stack" aria-live="polite">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">
+              <span>{{ message }}</span>
+              <button type="button" class="alert-close" data-alert-close aria-label="Dismiss message">&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Gadget Grove</strong> — Curated Tech &amp; Everyday Essentials
+      </div>
+      <div class="footer-links">
+        <a href="{% url 'store:home' %}">Shop</a>
+        <a href="{% url 'store:cart_detail' %}">Cart</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'store:order_history' %}">My Orders</a>
+        {% else %}
+          <a href="{% url 'store:login' %}">Sign In</a>
+        {% endif %}
+        <a href="{% url 'admin:index' %}">Admin Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'store/js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

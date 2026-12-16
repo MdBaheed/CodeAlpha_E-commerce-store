@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Gadget Grove Admin') }}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'store/css/admin_custom.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name" class="vm-admin-brand">
+    <a href="{% url 'admin:index' %}" class="vm-admin-brand-link">
+      <span class="vm-admin-logo">GG</span>
+      <span class="vm-admin-text">
+        <strong>{{ site_header|default:_('Gadget Grove Control Center') }}</strong>
+        <small>Inventory, Orders &amp; Customer Accounts</small>
+      </span>
+    </a>
+  </div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

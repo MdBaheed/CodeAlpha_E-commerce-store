@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# SQLite database files
+db.sqlite3
+db.sqlite3-journal
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Media uploads & collected static files
+media/
+staticfiles/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

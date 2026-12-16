@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} • Gadget Grove{% endblock %}
+
+{% block content %}
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'store:home' %}">Shop</a>
+    <span>/</span>
+    <span>{{ product.category }}</span>
+    <span>/</span>
+    <span>{{ product.name }}</span>
+  </nav>
+
+  <section class="detail-layout">
+    <div class="detail-image">
+      <img src="{{ product.display_image_url }}" alt="{{ product.name }}">
+    </div>
+
+    <div class="detail-info">
+      <div class="product-meta">
+        <span class="category-pill">{{ product.category }}</span>
+        {% if product.stock == 0 %}
+          <span class="stock-badge stock-out">{{ product.stock_status_label }}</span>
+        {% elif product.stock <= 5 %}
+          <span class="stock-badge stock-low">{{ product.stock_status_label }}</span>
+        {% else %}
+          <span class="stock-badge stock-in">{{ product.stock_status_label }}</span>
+        {% endif %}
+      </div>
+
+      <h1>{{ product.name }}</h1>
+      <div class="detail-price">&#8377;{{ product.price|floatformat:2 }}</div>
+      <p class="detail-description">{{ product.description }}</p>
+
+      {% if product.is_in_stock %}
+        <form method="post" action="{% url 'store:add_to_cart' product.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% url 'store:cart_detail' %}">
+
+          <div class="add-cart-row">
+            <label for="{{ form.quantity.id_for_label }}"><strong>Quantity:</strong></label>
+            <div class="qty-control" data-qty-control>
+              <button type="button" class="qty-btn" data-qty-dec aria-label="Decrease quantity">-</button>
+              <input
+                type="number"
+                name="quantity"
+                id="{{ form.quantity.id_for_label }}"
+                value="1"
+                min="1"
+                max="{{ product.stock }}"
+                class="form-input qty-input"
+              >
+              <button type="button" class="qty-btn" data-qty-inc aria-label="Increase quantity">+</button>
+            </div>
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+          </div>
+        </form>
+        {% if in_cart_qty > 0 %}
+          <p class="muted">You currently have <strong>{{ in_cart_qty }}</strong> of this item in your cart.</p>
+        {% endif %}
+      {% else %}
+        <div class="alert alert-warning" role="status">
+          <span>This item is currently out of stock and cannot be added to your cart.</span>
+        </div>
+      {% endif %}
+
+      <div style="margin-top: 1.25rem;">
+        <a href="{% url 'store:home' %}" class="btn btn-secondary btn-sm">&larr; Back to Catalog</a>
+      </div>
+    </div>
+  </section>
+
+  {% if related_products %}
+    <h2 class="section-heading">More in {{ product.category }}</h2>
+    <section class="product-grid">
+      {% for item in related_products %}
+        <article class="product-card">
+          <a href="{% url 'store:product_detail' slug=item.slug %}" class="product-thumb">
+            <img src="{{ item.display_image_url }}" alt="{{ item.name }}">
+          </a>
+          <div class="product-body">
+            <h3 class="product-title">
+              <a href="{% url 'store:product_detail' slug=item.slug %}">{{ item.name }}</a>
+            </h3>
+            <div class="product-footer">
+              <span class="price-tag">&#8377;{{ item.price|floatformat:2 }}</span>
+              <a href="{% url 'store:product_detail' slug=item.slug %}" class="btn btn-secondary btn-sm">View</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% endif %}
+{% endblock %}
