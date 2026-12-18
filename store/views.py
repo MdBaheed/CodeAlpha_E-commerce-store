@@ -69,12 +69,33 @@ def home(request):
         .order_by('category')
     )
 
+    featured_category_names = [
+        'Groceries',
+        'Tech Gadgets',
+        'Home Appliances',
+        'PS5 Games',
+        'Controllers',
+        'Gym Gadgets',
+    ]
+    category_sections = [
+        {
+            'name': category_name,
+            'products': Product.objects.filter(
+                is_active=True,
+                category__iexact=category_name,
+            ).order_by('price')[:4],
+        }
+        for category_name in featured_category_names
+        if Product.objects.filter(is_active=True, category__iexact=category_name).exists()
+    ]
+
     return render(
         request,
         'store/home.html',
         {
             'products': products,
             'categories': categories,
+            'category_sections': category_sections,
             'search_query': search_query,
             'selected_category': selected_category,
             'in_stock_only': in_stock_only,

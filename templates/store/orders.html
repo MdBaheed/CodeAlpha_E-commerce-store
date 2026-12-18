@@ -35,34 +35,36 @@
             <strong>Recipient:</strong> {{ order.full_name }} • {{ order.formatted_address }}
           </p>
 
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th class="text-right">Price</th>
-                <th class="text-right">Qty</th>
-                <th class="text-right">Subtotal</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for item in order.items.all %}
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
                 <tr>
-                  <td>
-                    {% if item.product.is_active %}
-                      <a href="{% url 'store:product_detail' slug=item.product.slug %}">
-                        {{ item.product_name }}
-                      </a>
-                    {% else %}
-                      {{ item.product_name }}
-                    {% endif %}
-                  </td>
-                  <td class="text-right">&#8377;{{ item.unit_price|floatformat:2 }}</td>
-                  <td class="text-right">{{ item.quantity }}</td>
-                  <td class="text-right">&#8377;{{ item.subtotal|floatformat:2 }}</td>
+                  <th>Item</th>
+                  <th class="text-right">Price</th>
+                  <th class="text-right">Qty</th>
+                  <th class="text-right">Subtotal</th>
                 </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {% for item in order.items.all %}
+                  <tr>
+                    <td>
+                      {% if item.product.is_active %}
+                        <a href="{% url 'store:product_detail' slug=item.product.slug %}">
+                          {{ item.product_name }}
+                        </a>
+                      {% else %}
+                        {{ item.product_name }}
+                      {% endif %}
+                    </td>
+                    <td class="text-right">&#8377;{{ item.unit_price|floatformat:2 }}</td>
+                    <td class="text-right">{{ item.quantity }}</td>
+                    <td class="text-right">&#8377;{{ item.subtotal|floatformat:2 }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
         </article>
       {% endfor %}
     </div>

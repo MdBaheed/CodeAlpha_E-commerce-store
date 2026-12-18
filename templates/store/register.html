@@ -36,7 +36,7 @@
     </form>
 
     <p class="muted" style="margin-bottom: 0; margin-top: 1rem; text-align: center; font-size: 0.92rem;">
-      Already have an account? <a href="{% url 'store:login' %}">Sign in</a>
+      Already have an account? <a href="{% url 'store:login' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}">Sign in</a>
     </p>
   </div>
 {% endblock %}

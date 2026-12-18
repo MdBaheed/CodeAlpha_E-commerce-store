@@ -8,7 +8,7 @@ It demonstrates a clean, secure student portfolio storefront featuring a respons
 
 ## Key Features
 
-1. **Responsive Home Catalog**: Clean product grid with search, category filter, in-stock toggle, stock badges, and quick add-to-cart actions.
+1. **Expanded Responsive Home Catalog**: Browse groceries, tech gadgets, home appliances, PS5 games, gym gadgets, and existing electronics with department sections, search, category filters, stock badges, and quick add-to-cart actions.
 2. **Product Detail Page**: Displays product artwork, name, category, description, price, live stock status, and a quantity stepper.
 3. **Session Shopping Cart**: Add items, update quantities, remove items, see live server-calculated subtotals/totals, and view helpful empty states.
 4. **Demo Checkout Flow**: Clearly labeled simulated order checkout (`is_demo_order=True`) with minimal shipping fields and atomic database stock updates—no payment gateways or sensitive financial data.

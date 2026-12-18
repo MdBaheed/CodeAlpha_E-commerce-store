@@ -5,8 +5,8 @@
 {% block content %}
   <div class="catalog-topbar">
     <div>
-      <h1 class="catalog-heading">Explore Gadgets</h1>
-      <p class="catalog-subheading">Smartphones, gaming consoles, creator laptops &amp; mechanical keyboards</p>
+      <h1 class="catalog-heading">Explore Everything</h1>
+      <p class="catalog-subheading">Groceries, tech, home appliances, PS5 games, controllers &amp; gym essentials</p>
     </div>
     <span class="count-pill">{{ products|length }} product{{ products|length|pluralize }}</span>
   </div>
@@ -37,7 +37,7 @@
         name="q"
         value="{{ search_query }}"
         class="form-input"
-        placeholder="Search POCO, iPhone, PS5, ASUS Vivobook, keyboards..."
+        placeholder="Search groceries, phones, appliances, PS5 games, controllers, gym gear..."
         aria-label="Search products"
       >
     </div>
@@ -72,6 +72,35 @@
       <a href="{% url 'store:home' %}" class="btn btn-secondary btn-sm">Reset</a>
     {% endif %}
   </form>
+
+  {% if category_sections and not selected_category and not search_query and not in_stock_only %}
+    <div class="shopping-sections" aria-label="Shop by department">
+      {% for section in category_sections %}
+        <section class="shopping-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">Shop Department</span>
+              <h2>{{ section.name }}</h2>
+            </div>
+            <a href="?category={{ section.name|urlencode }}" class="section-link">View all {{ section.name }}</a>
+          </div>
+          <div class="section-products">
+            {% for product in section.products %}
+              <article class="section-product">
+                <a href="{% url 'store:product_detail' slug=product.slug %}" class="section-thumb">
+                  <img src="{{ product.display_image_url }}" alt="{{ product.name }}">
+                </a>
+                <div class="section-product-body">
+                  <h3><a href="{% url 'store:product_detail' slug=product.slug %}">{{ product.name }}</a></h3>
+                  <span class="price-tag">&#8377;{{ product.price|floatformat:2 }}</span>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+  {% endif %}
 
   {% if products %}
     <section class="product-grid" aria-label="Product catalog">

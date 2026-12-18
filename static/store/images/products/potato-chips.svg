@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+  <rect width="700" height="700" fill="#fff7ed"/>
+  <ellipse cx="350" cy="600" rx="210" ry="32" fill="#d6d3d1"/>
+  <path d="M205 150h290l-35 440H240z" fill="#facc15" stroke="#ca8a04" stroke-width="10"/>
+  <rect x="225" y="195" width="250" height="125" rx="20" fill="#ef4444"/>
+  <text x="350" y="270" text-anchor="middle" font-family="Arial" font-size="40" font-weight="700" fill="#fff">POTATO CHIPS</text>
+  <g fill="#fef08a" stroke="#d97706" stroke-width="5">
+    <ellipse cx="310" cy="415" rx="55" ry="32" transform="rotate(20 310 415)"/>
+    <ellipse cx="390" cy="430" rx="55" ry="32" transform="rotate(-15 390 430)"/>
+    <ellipse cx="350" cy="490" rx="55" ry="32"/>
+  </g>
+</svg>

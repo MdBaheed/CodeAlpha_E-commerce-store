@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+  <rect width="700" height="700" fill="#eef2f7"/>
+  <ellipse cx="350" cy="610" rx="260" ry="35" fill="#cbd5e1"/>
+  <rect x="175" y="500" width="350" height="90" rx="30" fill="#374151"/>
+  <path d="M250 180h200l45 320H205z" fill="#dbeafe" stroke="#64748b" stroke-width="12"/>
+  <path d="M250 180h200l-15 80H265z" fill="#1f2937"/>
+  <circle cx="350" cy="545" r="38" fill="#9ca3af"/>
+  <circle cx="350" cy="545" r="13" fill="#111827"/>
+  <path d="M320 220c20 60 60 60 80 0" fill="none" stroke="#60a5fa" stroke-width="18"/>
+  <text x="350" y="465" text-anchor="middle" font-family="Arial" font-size="34" font-weight="700" fill="#334155">750W BLENDER</text>
+</svg>

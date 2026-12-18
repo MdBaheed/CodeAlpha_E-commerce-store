@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+  <rect width="700" height="700" fill="#f7efe1"/>
+  <ellipse cx="350" cy="595" rx="190" ry="28" fill="#d9c49e"/>
+  <rect x="225" y="145" width="250" height="430" rx="75" fill="#f59e0b" stroke="#b45309" stroke-width="10"/>
+  <rect x="245" y="85" width="210" height="105" rx="18" fill="#5b3a1c"/>
+  <rect x="260" y="100" width="180" height="20" rx="10" fill="#8b5a28"/>
+  <ellipse cx="350" cy="535" rx="105" ry="24" fill="#d97706" opacity=".7"/>
+  <rect x="270" y="330" width="160" height="145" rx="12" fill="#fffaf0" stroke="#e7d7b7" stroke-width="6"/>
+  <path d="M320 390c20-32 40-32 60 0-8 32-52 32-60 0z" fill="#fbbf24"/>
+  <text x="350" y="430" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#7c2d12">PURE HONEY</text>
+</svg>

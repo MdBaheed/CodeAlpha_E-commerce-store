@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+  <rect width="700" height="700" fill="#dbeafe"/>
+  <circle cx="350" cy="330" r="220" fill="#94a3b8"/>
+  <path d="M350 110l55 180 175 0-140 105 55 175-145-105-145 105 55-175-140-105 175 0z" fill="#475569" opacity=".45"/>
+  <path d="M300 560l50-350 50 350" fill="#1f2937"/>
+  <rect y="530" width="700" height="170" fill="#172554"/>
+  <text x="350" y="610" text-anchor="middle" font-family="Arial" font-size="40" font-weight="800" fill="#fff">GOD OF WAR</text>
+  <text x="350" y="655" text-anchor="middle" font-family="Arial" font-size="24" fill="#bfdbfe">RAGNAROK - PS5</text>
+</svg>

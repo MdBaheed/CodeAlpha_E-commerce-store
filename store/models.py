@@ -21,6 +21,10 @@ class Product(models.Model):
     )
     stock = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
+    specifications = models.TextField(
+        blank=True,
+        help_text='One product specification per line.',
+    )
     image = models.FileField(
         upload_to='products/',
         blank=True,
@@ -62,6 +66,15 @@ class Product(models.Model):
         if self.stock <= 5:
             return f'Low Stock ({self.stock} left)'
         return f'In Stock ({self.stock} available)'
+
+    @property
+    def specification_rows(self):
+        rows = []
+        for line in self.specifications.splitlines():
+            if ':' in line:
+                label, value = line.split(':', 1)
+                rows.append((label.strip(), value.strip()))
+        return rows
 
     @property
     def display_image_url(self) -> str:

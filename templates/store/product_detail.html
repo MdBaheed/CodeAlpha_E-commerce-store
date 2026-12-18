@@ -30,7 +30,31 @@
 
       <h1>{{ product.name }}</h1>
       <div class="detail-price">&#8377;{{ product.price|floatformat:2 }}</div>
-      <p class="detail-description">{{ product.description }}</p>
+      <div class="detail-description-block">
+        <h2>About this product</h2>
+        <p class="detail-description">{{ product.description }}</p>
+      </div>
+
+      <div class="product-specifications">
+        <h2>Product specifications</h2>
+        {% if product.specification_rows %}
+          <dl class="specification-list">
+            {% for label, value in product.specification_rows %}
+              <div class="specification-row">
+                <dt>{{ label }}</dt>
+                <dd>{{ value }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% else %}
+          <dl class="specification-list">
+            <div class="specification-row"><dt>Category</dt><dd>{{ product.category }}</dd></div>
+            <div class="specification-row"><dt>Price</dt><dd>&#8377;{{ product.price|floatformat:2 }}</dd></div>
+            <div class="specification-row"><dt>Availability</dt><dd>{{ product.stock_status_label }}</dd></div>
+            <div class="specification-row"><dt>Product code</dt><dd>{{ product.slug }}</dd></div>
+          </dl>
+        {% endif %}
+      </div>
 
       {% if product.is_in_stock %}
         <form method="post" action="{% url 'store:add_to_cart' product.id %}">
